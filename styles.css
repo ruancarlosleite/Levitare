@@ -1,0 +1,1250 @@
+/*
+ * Localize cada bloco buscando CSS- seguido do número no editor.
+ * 01  Base, cores e tipografia
+ * 02  Linho, ondas e transições
+ * 03  Rótulos, botões e links
+ * 04  Cabeçalho e menu
+ * 05  Abertura, grade e preço
+ * 06  Resumo e apresentação profissional
+ * 07  Técnicas e acordeões
+ * 08  Galeria e diálogo
+ * 09  Empresas e foto vertical
+ * 10  Avaliações e contato
+ * 11  Rodapé e WhatsApp flutuante
+ * 12  Páginas de serviço
+ * 13  Responsividade e distribuição das colunas
+ * 14  Preferências de movimento
+ * 15  Ajustes finais de títulos, cuidados, privacidade e telas estreitas
+ * Antes de alterar uma regra, procure o seletor também nas media queries.
+ */
+
+
+/* CSS-01 | Base, cores e tipografia */
+/* Cores e proporções da composição escolhida para a Levitare. */
+:root {
+    --forest: #354737;
+    --deep: #29392d;
+    --ink: #27382a;
+    --green: #52664b;
+    --waves: url("assets/ondas.svg");
+    --linen: repeating-linear-gradient(90deg, #8c744807 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(0deg, #85673e06 0 1px, transparent 1px 3px);
+    --curve: clamp(1.5rem, 4.3vw, 5rem);
+    --paper: #fbf8ef;
+    --cream: #f5efdf;
+    --gold: #e3c481;
+    --line: #d6d5c3;
+    --serif: Georgia, 'Times New Roman', serif;
+    --gutter: clamp(1.35rem, 6vw, 6.25rem);
+    --bar: 4.75rem;
+    --room-light: saturate(.72) contrast(.91) brightness(1.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding: 1rem 0 5rem;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 1rem/1.65 Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, p, figure, blockquote, dl, dd {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font: 400 1.5rem/1.06 var(--serif);
+    letter-spacing: -.042em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.95rem, 13vw, 4.3rem);
+}
+
+h2 {
+    font-size: clamp(2.35rem, 4.15vw, 4rem);
+}
+
+em {
+    color: var(--green);
+}
+
+p {
+    max-width: 55ch;
+    text-wrap: pretty;
+}
+
+p + p, h2 + p, h3 + p {
+    margin-top: 1.1rem;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: .3em;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: 0;
+}
+
+button, summary {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #a5741f;
+    outline-offset: 4px;
+}
+
+.dark :focus-visible, footer :focus-visible, .hero :focus-visible {
+    outline-color: var(--gold);
+}
+
+.wrap {
+    width: min(100% - 2 * var(--gutter), 78rem);
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: clamp(3.4rem, 7vw, 7rem);
+}
+
+/* CSS-02 | Linho, ondas e transições */
+/* O fundo percorre a página inteira. As sombras ficam nas margens. */
+main {
+    position: relative;
+    isolation: isolate;
+    background: var(--linen), linear-gradient(100deg, #f6edde, #fdfaf3 44%, #f8f1e4);
+}
+
+main::before,
+main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--waves) left -12rem / clamp(13rem, 32vw, 32rem) auto repeat-y;
+}
+
+main::after {
+    transform: scaleX(-1);
+    background-position: left 15rem;
+}
+
+.tint, .strip {
+    /* As extremidades transparentes deixam o fundo contínuo entre as seções. */
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(218 183 120 / 6%) 12%,
+        rgb(218 183 120 / 16%) 36% 64%,
+        rgb(218 183 120 / 6%) 88%,
+        transparent
+    );
+}
+
+@media (max-width: 47.99rem) {
+    main::before, main::after {
+        opacity: .7;
+        background-position-x: -3rem;
+    }
+}
+
+.dark, .hero {
+    background: var(--forest);
+    color: var(--paper);
+}
+
+/* Bordas assimétricas unem as áreas verdes ao fundo claro, sem
+   recortar o conteúdo, os contornos de foco ou a janela da galeria. */
+main > :is(.hero, .service, #espaco, #contato) {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+}
+
+main > :is(.hero, .service, #espaco, #contato)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 0 0 72% 28% / 0 0 var(--curve) var(--curve);
+    background:
+        radial-gradient(ellipse at 85% 28%, #63755b80, transparent 55%),
+        linear-gradient(115deg, #2d4032, #405541);
+    box-shadow: 0 .65rem 0 #9da08038, 0 1.25rem 2.5rem #5b60361a;
+}
+
+main > #espaco::before {
+    border-radius: 64% 36% 30% 70% / var(--curve) var(--curve) var(--curve) var(--curve);
+    background: radial-gradient(ellipse at 75% 40%, #566d55, transparent 64%),
+        linear-gradient(120deg, #344b3d, #3d5646);
+    box-shadow: 0 -.6rem 0 #9ea78940, 0 .75rem 0 #d2b77e40;
+}
+
+main > #contato::before {
+    border-radius: 32% 68% 0 0 / var(--curve) var(--curve) 0 0;
+    background: linear-gradient(155deg, #435c48, var(--forest) 65%, var(--deep));
+    box-shadow: 0 -.7rem 0 #a4ab8c45;
+}
+
+#espaco .space, #contato .contact {
+    padding-top: calc(clamp(3.4rem, 7vw, 7rem) + var(--curve) * .5);
+}
+
+#espaco .space, .hero-grid.wrap {
+    padding-bottom: calc(clamp(3.4rem, 5vw, 6rem) + var(--curve) * .6);
+}
+
+.strip .facts {
+    padding-top: 2.75rem;
+}
+
+/* CSS-03 | Rótulos, botões e links */
+.eyebrow {
+    color: var(--green);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.eyebrow::before {
+    display: inline-block;
+    content: '';
+    width: 1.65rem;
+    margin-right: .7rem;
+    height: 1px;
+    vertical-align: middle;
+    background: currentColor;
+}
+
+.hero em, .dark em, .hero .eyebrow, .dark .eyebrow, .dark .text-link {
+    color: var(--gold);
+}
+
+.lede {
+    font-size: clamp(1rem, 1.32vw, 1.18rem);
+    line-height: 1.65;
+}
+
+.btn {
+    display: inline-flex;
+    gap: .65rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: .85rem 1.32rem;
+    background: var(--forest);
+    color: white;
+    border-radius: .2rem;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.btn:hover, .floating:hover {
+    background: var(--green);
+}
+
+.btn.light {
+    background: var(--cream);
+    color: var(--deep);
+}
+
+.btn.light:hover {
+    background: var(--gold);
+}
+
+.text-link {
+    display: block;
+    width: fit-content;
+    font-weight: 600;
+    margin-top: 1.25rem;
+}
+
+.wa-icon {
+    width: 1.32rem;
+    flex: none;
+}
+
+/* CSS-04 | Cabeçalho e menu */
+/* Cabeçalho e painel de navegação compartilhados pelas quatro páginas. */
+.skip {
+    position: fixed;
+    top: -6rem;
+    padding: .6rem;
+    background: white;
+    z-index: 50;
+}
+
+.skip:focus {
+    top: .5rem;
+}
+
+header {
+    position: relative;
+    z-index: 20;
+    background: var(--linen), linear-gradient(100deg, #f6edde, #fffaf0 45%, #f4ead7);
+}
+
+/* O fundo acompanha a curva sem interferir no menu. */
+header::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    height: clamp(.8rem, 1.7vw, 1.8rem);
+    z-index: -1;
+    pointer-events: none;
+    background: inherit;
+    border-radius: 0 0 33% 67% / 0 0 100% 100%;
+    box-shadow: 0 4px 0 #d6be8359, 0 10px 20px #23362314;
+}
+
+.bar, .actions, .brand {
+    display: flex;
+    align-items: center;
+}
+
+.bar {
+    justify-content: space-between;
+    min-height: var(--bar);
+}
+
+.brand {
+    gap: .55rem;
+    width: fit-content;
+    text-decoration: none;
+}
+
+.brand img {
+    width: clamp(2.35rem, 11vw, 3.7rem);
+}
+
+.wordmark {
+    display: grid;
+    gap: .24rem;
+    font-size: clamp(1.12rem, 5.2vw, 1.74rem);
+    line-height: 1.2;
+}
+
+.wordmark strong {
+    font: 400 1em var(--serif);
+    letter-spacing: .19em;
+}
+
+.wordmark span {
+    font-size: .383em;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.actions {
+    gap: .55rem;
+}
+
+.compact {
+    font-size: .875rem;
+    min-height: 44px;
+    padding: .6rem .75rem;
+}
+
+.menu {
+    position: relative;
+}
+
+.toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+}
+
+.interactive .toggle {
+    display: grid;
+}
+
+.toggle span, .toggle span::before, .toggle span::after {
+    display: block;
+    width: 1.65rem;
+    height: 1.5px;
+    background: currentColor;
+}
+
+.toggle span::before, .toggle span::after {
+    content: '';
+    position: absolute;
+}
+
+.toggle span::before {
+    transform: translateY(-7px);
+}
+
+.toggle span::after {
+    transform: translateY(7px);
+}
+
+.toggle[aria-expanded="true"] span {
+    background: transparent;
+}
+
+.toggle[aria-expanded="true"] span::before {
+    transform: rotate(45deg);
+}
+
+.toggle[aria-expanded="true"] span::after {
+    transform: rotate(-45deg);
+}
+
+/* Sem JavaScript, os links ficam em linha e rolam junto com a página. */
+header:has(.menu:not(.interactive)) {
+    position: static;
+}
+
+.bar:has(.menu:not(.interactive)) {
+    flex-wrap: wrap;
+    padding-block: .6rem;
+}
+
+.actions:has(.menu:not(.interactive)) {
+    display: contents;
+}
+
+.menu:not(.interactive) {
+    width: 100%;
+}
+
+.menu:not(.interactive) nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+}
+
+.interactive nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + .4rem);
+    width: min(20rem, 89vw);
+    max-height: calc(100dvh - var(--bar));
+    overflow: auto;
+    background: var(--paper);
+    padding: .65rem 1.35rem;
+    box-shadow: 0 15px 38px #16201733;
+}
+
+nav a {
+    display: block;
+    padding: .62rem .25rem;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.interactive nav a:last-child {
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+}
+
+/* CSS-05 | Abertura, grade e preço */
+/* Abertura com arco e contorno deslocado da referência. */
+.hero-grid, .split, .visit, .footer-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.hero-grid, .about, .space, .company, .contact {
+    align-items: center;
+}
+
+.hero-grid {
+    padding-block: clamp(2.25rem, 4.3vw, 4.75rem);
+}
+
+.hero .lede {
+    max-width: 43ch;
+    margin-block: 1.3rem 1rem;
+    color: #f3efdf;
+}
+
+.session-price {
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+}
+
+.session-price strong {
+    display: block;
+    color: var(--gold);
+}
+
+.arch {
+    position: relative;
+    margin: .6rem 0 0 .7rem;
+    justify-self: center;
+    width: min(93%, 32rem);
+    border-radius: 50% 50% .25rem .25rem / 40% 40% .25rem .25rem;
+}
+
+.arch::before {
+    content: '';
+    position: absolute;
+    inset: -.68rem .68rem .68rem -.68rem;
+    border: 1px solid #dbc083cb;
+    border-radius: inherit;
+}
+
+.arch img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+    object-position: center 49%;
+    border-radius: inherit;
+}
+
+/* A vista geral mantém a poltrona e a maca no quadro, inclusive no celular. */
+.hero .arch {
+    width: min(97%, 35rem);
+}
+
+.hero .arch img {
+    background-color: #aea389;
+    aspect-ratio: 1.06;
+    object-position: 58% center;
+}
+
+.espaco-plano-aberto,
+.gallery img,
+dialog img,
+.service-image {
+    filter: var(--room-light);
+}
+
+/* CSS-06 | Resumo e apresentação profissional */
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 1.55rem;
+    gap: 1rem;
+}
+
+.facts > * {
+    flex: 1 1 auto;
+    text-decoration: none;
+}
+
+.facts strong {
+    display: block;
+    font: 400 clamp(1.24rem, 2vw, 1.72rem)/1.3 var(--serif);
+}
+
+.facts span {
+    font-size: .89rem;
+}
+
+.facts .stars {
+    color: #87601e;
+    letter-spacing: .08em;
+}
+
+.facts a:hover strong {
+    text-decoration: underline;
+}
+
+.split > * {
+    min-width: 0;
+}
+
+.arch .session-portrait {
+    object-position: center 55%;
+    filter: saturate(.84);
+}
+
+.portrait img {
+    width: 100%;
+    aspect-ratio: 4 / 4.7;
+    object-fit: cover;
+    object-position: center 43%;
+    filter: saturate(.83) contrast(.97);
+}
+
+.portrait {
+    width: min(100%, 28rem);
+    justify-self: center;
+    padding: .6rem;
+    border: 1px solid #b69e66;
+}
+
+.about blockquote {
+    margin-top: 1.65rem;
+    font: italic clamp(1.45rem, 2.3vw, 2rem)/1.35 var(--serif);
+    color: var(--green);
+}
+
+/* CSS-07 | Técnicas e acordeões */
+/* As técnicas são recursos de uma mesma sessão. */
+#tecnicas summary svg {
+    width: 1.55rem;
+    flex: none;
+    stroke: #85652a;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+#tecnicas summary::after {
+    margin-left: auto;
+}
+
+.accordion {
+    border-top: 1px solid var(--line);
+}
+
+details {
+    border-bottom: 1px solid var(--line);
+}
+
+summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    font: 400 clamp(1.28rem, 2vw, 1.6rem)/1.22 var(--serif);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: '+';
+    font: 1.45rem Arial, sans-serif;
+    color: var(--green);
+}
+
+details[open] summary::after {
+    content: '−';
+}
+
+details p {
+    padding-bottom: 1.35rem;
+}
+
+/* CSS-08 | Galeria e diálogo */
+/* A moldura afeta somente a miniatura. A ampliação mantém a imagem inteira. */
+.gallery {
+    padding: .8rem .7rem 0;
+}
+.gallery button {
+    display: block;
+    position: relative;
+    width: 100%;
+    border-radius: 36% 1.1rem 24% 1.1rem / 55% 1.1rem 38% 1.1rem;
+    box-shadow: .75rem .8rem 0 #e7d5a824, 0 1.25rem 2.5rem #17271c40;
+}
+
+.gallery button::before {
+    content: "";
+    position: absolute;
+    inset: -.72rem .72rem .72rem -.72rem;
+    border: 1px solid var(--gold);
+    border-radius: inherit;
+}
+
+.gallery img {
+    position: relative;
+    width: 100%;
+    border-radius: inherit;
+}
+
+.gallery button::after {
+    content: '+';
+    position: absolute;
+    right: 9%;
+    bottom: .85rem;
+    border-radius: 50%;
+    color: var(--paper);
+    background: var(--deep);
+    width: 44px;
+    line-height: 44px;
+    font-size: 1.6rem;
+}
+
+dialog {
+    padding: 0;
+    border: 0;
+    background: var(--deep);
+}
+
+dialog::backdrop {
+    background: #142117de;
+}
+
+dialog img {
+    max-height: 85dvh;
+}
+
+/* A imagem filtrada forma uma camada própria. O X fica acima dela. */
+dialog > button {
+    z-index: 2;
+    border-radius: 50%;
+    position: absolute;
+    inset: .6rem .6rem auto auto;
+    width: 44px;
+    height: 44px;
+    background: var(--deep);
+    color: white;
+    font-size: 1.7rem;
+}
+
+/* CSS-09 | Empresas e foto vertical */
+/* Preserva o enquadramento da sessão, inclusive a base da cadeira. */
+.company .corporate-frame {
+    width: min(100%, 30rem);
+    justify-self: center;
+    padding-bottom: 1rem;
+}
+
+.arch .corporate-photo {
+    aspect-ratio: 4 / 5;
+}
+
+.company .btn, .contact .btn {
+    margin-top: 1.5rem;
+}
+
+/* CSS-10 | Avaliações e contato */
+.reviews {
+    text-align: center;
+}
+
+.quotes {
+    display: grid;
+    gap: 2rem;
+    margin-block: 2.25rem;
+}
+
+.quotes blockquote {
+    font: italic clamp(1.3rem, 2vw, 1.65rem)/1.35 var(--serif);
+}
+
+.quotes figcaption {
+    margin-top: .9rem;
+    font-size: .9rem;
+    color: var(--green);
+}
+
+.reviews .text-link {
+    margin-inline: auto;
+}
+
+.visit h3 {
+    margin-bottom: .75rem;
+}
+
+/* O endereço e os horários usam o mesmo espaçamento abaixo do título. */
+.visit h3 + p {
+    margin-top: 0;
+}
+
+address {
+    font-style: normal;
+}
+
+/* CSS-11 | Rodapé e WhatsApp flutuante */
+footer {
+    background: var(--deep);
+    color: var(--paper);
+    font-size: .94rem;
+}
+
+.footer-grid {
+    padding-block: 3rem;
+}
+
+.footer-grid > div > strong {
+    color: var(--gold);
+}
+
+.footer-grid > div > a:not(.brand), .footer-grid p, footer address {
+    display: block;
+    margin-top: .5rem;
+}
+
+.copyright {
+    max-width: none;
+    padding: 1.5rem 3.5rem 1.5rem 0;
+    border-top: 1px solid #ffffff30;
+    font-size: .85rem;
+}
+
+.back-top, .floating {
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: 1.15rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+    background: var(--forest);
+    color: white;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.floating .wa-icon {
+    width: 1.65rem;
+}
+
+/* CSS-12 | Páginas de serviço */
+/* Páginas internas e telas compactas. */
+.service h1 {
+    font-size: clamp(2.32rem, 5.2vw, 5.1rem);
+    margin-block: .9rem 1.4rem;
+}
+
+.service .text-link:first-child {
+    margin-top: 0;
+}
+
+.service dl {
+    margin-block: 1.3rem;
+}
+
+.service dl div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    padding-block: .6rem;
+    border-top: 1px solid #ffffff35;
+}
+
+.service dt {
+    color: var(--gold);
+}
+
+/* CSS-13 | Responsividade e distribuição das colunas */
+@media (max-width: 47.99rem) {
+    .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.15rem .6rem;
+    }
+
+    .facts span {
+        display: block;
+        font-size: .82rem;
+        line-height: 1.4;
+        margin-top: .28rem;
+    }
+
+    .facts .stars {
+        display: inline;
+        font-size: .74rem;
+    }
+
+    .compact {
+        padding-inline: .55rem;
+        min-width: 44px;
+    }
+
+    .actions {
+        gap: .15rem;
+    }
+
+    .service .arch {
+        width: min(94%, 23rem);
+    }
+
+    .service .service-image {
+        aspect-ratio: 5 / 4;
+    }
+
+    .portrait {
+        max-width: 23rem;
+    }
+}
+
+@media (max-width: 32rem) {
+    .compact span {
+        display: none;
+    }
+
+    .compact .wa-icon {
+        width: 1.55rem;
+    }
+
+    .compact {
+        border-radius: 50%;
+    }
+}
+
+@media (max-width: 23rem) {
+    .bar {
+        width: 94%;
+    }
+
+    .brand {
+        gap: .25rem;
+    }
+
+    .compact {
+        font-size: .8rem;
+    }
+
+    .wordmark {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --bar: 5.6rem;
+    }
+
+    .hero-grid, .split {
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+        gap: clamp(2.3rem, 7vw, 7.5rem);
+    }
+
+    .service h1 {
+        font-size: clamp(2.5rem, 5.2vw, 5.1rem);
+    }
+
+    .hero h1 {
+        font-size: clamp(3.55rem, 6.1vw, 6.1rem);
+    }
+
+    .facts > * {
+        flex: 1;
+    }
+
+    .facts > * + * {
+        padding-left: 2.5vw;
+        border-left: 1px solid var(--line);
+    }
+
+    .company .corporate-frame {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .space {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .quotes, .footer-grid, .visit {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Compartilha as linhas para alinhar os links mesmo quando o endereço quebra. */
+    .visit {
+        row-gap: 0;
+    }
+
+    .visit > div {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+    }
+
+    .quotes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .quotes figure {
+        padding-inline: 1rem;
+    }
+
+    .quotes figure + figure {
+        border-left: 1px solid #c8c5b0;
+    }
+}
+
+@media (min-width: 70rem) {
+    .footer-grid {
+        grid-template-columns: 1.2fr 1.15fr .9fr 1fr;
+    }
+}
+
+/* CSS-14 | Preferências de movimento */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* A preferência também se aplica aos botões e aos elementos decorativos. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* CSS-15 | Ajustes finais de títulos, cuidados, privacidade e telas estreitas */
+/* Mantém a tipografia original ao usar títulos dentro dos acordeões. */
+summary h3 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font: inherit;
+    letter-spacing: normal;
+    text-wrap: wrap;
+}
+
+.technique-contact {
+    margin-bottom: 1.25rem;
+}
+
+.precautions {
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.privacy {
+    border-top: 1px solid #ffffff30;
+    border-bottom: 0;
+}
+
+.privacy summary {
+    font: inherit;
+}
+
+.privacy p {
+    max-width: 78ch;
+}
+
+.privacy summary::after {
+    color: var(--gold);
+}
+
+.service dd, .btn, .visit, footer, summary h3 {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+
+@media (max-width: 47.99rem) {
+    .hero-grid, .split, .footer-grid, .visit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .btn {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .service dl div {
+        grid-template-columns: 4.75rem minmax(0, 1fr);
+    }
+}
+
+/* Legenda da foto e alvos de toque para links de contato em telas táteis. */
+.gallery figcaption {
+    margin-top: 1.5rem;
+    font-size: .94rem;
+}
+
+@media (pointer: coarse) {
+    a[href^="https://wa.me/"]:not(.btn, .compact, .floating) {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+/* CSS-16 | Luz difusa sobre o linho, traço e divisores de marca */
+#atendimentos, #sobre {
+    position: relative;
+    isolation: isolate;
+}
+
+#atendimentos::before, #sobre::before {
+    content: "";
+    position: absolute;
+    inset: 8% 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(116deg, transparent 14%, #ffffff94 28%,
+        transparent 33%, #fffef7aa 42%, transparent 62%, #d6ae6418 78%, transparent);
+    filter: blur(20px);
+}
+
+#sobre::before {
+    transform: scaleX(-1);
+}
+
+/* A linha dourada liga as três etapas da primeira sessão. */
+.session-guide {list-style:none;padding:0;margin:0 0 1.6rem}
+.session-guide li {padding:1.1rem 0;border-bottom:1px solid #b0874255}
+.session-guide li:first-child {padding-top:0}
+.session-guide h3 {font:inherit;font-size:1.2rem;color:var(--forest);margin:0 0 .45rem}
+.session-guide h3 span {color:#87642e;font-size:.85rem;margin-right:.8rem}
+.session-guide li p {margin:0}
+
+.photo-controls[hidden] {
+    display: none;
+}
+
+.brand-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.brand-divider img {
+    width: 2rem;
+    height: auto;
+}
+
+.brand-divider::before, .brand-divider::after {
+    content: "";
+    width: min(25vw, 11rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c19b58);
+}
+
+.brand-divider::after {
+    transform: scaleX(-1);
+}
+
+/* CSS-17 | Vistas adicionais e navegação da galeria */
+.room-views, .room-views a, .photo-controls {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.room-views {
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    font-size: .9rem;
+}
+
+.room-views img {
+    width: 3rem;
+    height: 3rem;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    border-radius: .5rem;
+}
+
+dialog img {
+    width: min(90vw, 68rem);
+    height: min(72dvh, 48rem);
+    object-fit: contain;
+}
+
+.photo-controls {
+    justify-content: center;
+    color: white;
+    padding: .4rem;
+}
+
+.photo-controls button {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+}
+
+/* CSS-18 | Atalhos de navegação. Sem script, os dois links são permanentes. */
+.back-top {
+    background: var(--paper);
+    color: var(--deep);
+    text-decoration: none;
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+}
+
+.back-top[hidden] {
+    display: none;
+}
+
+footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 69.99rem) {
+    .floating, .back-top {
+        width: 46px;
+        height: 46px;
+        right: .65rem;
+    }
+
+    .back-top {
+        bottom: calc(4.45rem + env(safe-area-inset-bottom));
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn, .floating, .back-top, .gallery button, .room-views img, .text-link {
+        transition: translate .22s ease, box-shadow .22s ease, background-color .22s ease;
+    }
+
+    .btn:hover, .floating:hover, .back-top:hover, .gallery button:hover,
+    .room-views a:hover img {
+        translate: 0 -3px;
+    }
+
+    .text-link:hover {
+        text-decoration-thickness: 2px;
+        text-underline-offset: .42em;
+    }
+}
+
+/* Vale-presente e fotografias dos atendimentos */
+#vale-presente {align-items:center}
+#vale-presente img {width:100%;max-width:470px;justify-self:center;border-radius:18px}
+#vale-presente .btn {margin-top:1.3rem}
+
+.room-views {flex-wrap:wrap}
+
+/* Ações dos resumos e navegação por técnica */
+.tech-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.9rem 1.4rem;padding:.4rem 0 1.6rem}
+.tech-actions a {margin:0;max-width:100%;white-space:normal}
+.footer-tech {border-top:1px solid #ffffff30;padding:1.65rem 0 2rem}
+.footer-tech strong {color:var(--gold)}
+.footer-tech ul {list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.25rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.footer-tech a {display:block;padding:.55rem 0;line-height:1.45}
+.footer-tech a:hover {text-decoration:underline;text-underline-offset:.25em}
+.service h1 {overflow-wrap:anywhere;hyphens:auto}
+.service .hero-grid > div {min-width:0}
